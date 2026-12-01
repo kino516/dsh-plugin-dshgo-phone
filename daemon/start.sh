@@ -17,8 +17,10 @@ mkdir -p $R/tmp 2>/dev/null
 cp $D/phone-daemon.js $R/tmp/phone-daemon.js
 chmod 644 $R/tmp/phone-daemon.js
 
-# 清掉残留实例（pkill -f 在部分 toybox 上不生效，用 pgrep + kill）
-for pid in $(pgrep -f "/tmp/phone-daemon.js"); do kill -9 "$pid" 2>/dev/null; done
+# 清掉残留实例（按 pid 文件精确杀，避免误伤执行命令的 su）
+PIDFILE=$R/tmp/phone-daemon.pid
+for pid in $(cat "$PIDFILE" 2>/dev/null); do kill -9 "$pid" 2>/dev/null; done
+rm -f "$PIDFILE"
 sleep 0.3
 
 # 必须完全脱离：stdin 断开、输出丢弃，否则 adb shell 会等这个子进程退出才返回

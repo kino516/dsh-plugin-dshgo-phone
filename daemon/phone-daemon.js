@@ -5,6 +5,7 @@ const fs = require('node:fs')
 
 const CFG = '/var/lib/dsh-app/phone/bridge.json'
 const PORT = Number(process.env.PHONE_PORT || 18765)
+const PID = '/tmp/phone-daemon.pid'
 
 net
   .createServer((client) => {
@@ -31,4 +32,12 @@ net
     client.on('error', kill)
     client.on('close', kill)
   })
-  .listen(PORT, '127.0.0.1', () => console.error('[phone-daemon] listening 127.0.0.1:' + PORT))
+  .listen(PORT, '127.0.0.1', () => {
+    // 记下自己的 pid，清理时按 pid 精确杀（pgrep -f 会把执行命令的 su 也算进去）
+    try {
+      fs.writeFileSync(PID, String(process.pid))
+    } catch {
+      /* 只影响清理便利性 */
+    }
+    console.error('[phone-daemon] listening 127.0.0.1:' + PORT)
+  })

@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-dshgo-phone",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "通过 ADB 驱动手机端 DSH Go 的无障碍手机桥：DSH 看屏幕拿的是文字和坐标，不再截图。",
@@ -19,7 +19,9 @@
     "icon.svg",
     "daemon",
     "client",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "BUGS.md"
   ],
   "engines": {
     "node": ">=22.5"

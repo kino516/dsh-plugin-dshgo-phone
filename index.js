@@ -32,6 +32,7 @@ const PKG = 'io.github.ccch1mneyyy.dsh_app'
 const DEVICE_FILES = [
   ['daemon/phone-daemon.js', 'phone-daemon.js'],
   ['daemon/start.sh', 'start-daemon.sh'],
+  ['daemon/stop.sh', 'stop-daemon.sh'],
   ['client/bridge-client.js', 'bridge-client.js'],
   ['client/run.sh', 'run.sh'],
 ]
@@ -632,6 +633,47 @@ function buildTools() {
       },
       [],
       (args) => bridge('apps', args.query ? { query: args.query } : {}),
+    ),
+
+    tool(
+      'phone_shutdown',
+      '彻底收尾：停掉手机上的常驻守护、撤掉 adb 转发。remove 为 true 时连手机侧脚本一起删，手机上就不留东西了。',
+      {
+        remove: {
+          type: 'boolean',
+          description: '同时删除手机 deviceDir 下的脚本。默认 false，下次使用会自动重新部署。',
+        },
+      },
+      [],
+      (args) => {
+        ensureSerial()
+        const root = `/data/data/${PKG}/files/runtime/rootfs`
+        try {
+          adb(['shell', `su -c 'sh ${state.dir}/stop-daemon.sh'`], 20000)
+        } catch {
+          /* 脚本没部署过就退回到 pid 文件直杀 */
+          try {
+            adb(['shell', `su -c 'kill -9 $(cat ${root}/tmp/phone-daemon.pid 2>/dev/null) 2>/dev/null'`], 15000)
+          } catch {
+            /* 没在跑 */
+          }
+        }
+        if (tcp.sock) tcp.sock.destroy()
+        tcp.sock = null
+        tcp.ready = false
+        try {
+          adb(['forward', '--remove', `tcp:${state.port}`], 15000)
+        } catch {
+          /* 本来就没有转发 */
+        }
+        if (args.remove === true) {
+          adb(['shell', `rm -rf ${state.dir}`], 15000)
+          adb(['shell', `su -c 'rm -f ${root}/tmp/phone-daemon.js'`], 15000)
+          provisioned = false
+          return '已停止守护、撤掉转发，并删除手机侧脚本。'
+        }
+        return '已停止守护并撤掉转发（脚本保留，下次用会自动拉起）。'
+      },
     ),
 
     tool(

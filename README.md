@@ -36,6 +36,21 @@ DSH Go 自带一个无障碍「手机桥」（abstract unix socket + MCP 行协�
 | `phone_open` | 打开应用或链接（应用名先精确解析成包名，歧义时报错列候选） |
 | `phone_apps` | 列出可打开的应用 |
 | `phone_stop` | 收尾，结束「DSH 正在操作手机」的悬浮条和常驻通知 |
+| `phone_shutdown` | 彻底收尾：停掉常驻守护、撤掉 adb 转发；`remove: true` 连手机侧脚本一起删 |
+
+## 手机上会留什么
+
+正常使用后，手机上只有这几样：
+
+| 残留 | 位置 | 大小/占用 |
+|---|---|---|
+| 常驻守护进程 | 一个 `node`（proot 内） | 约 43 MB RSS |
+| 脚本 | `/sdcard/.dshgo/`（5 个文件） | 约 5 KB |
+| 守护 pid | `<rootfs>/tmp/phone-daemon.pid` | 几十字节 |
+
+**不会改任何系统设置**（不改息屏时间、不改无障碍开关、不装 App）。
+
+一批操作做完调 `phone_stop` 会清掉悬浮条和常驻通知；想彻底回到原样就调 `phone_shutdown {remove: true}` —— 实测卸载后：守护进程 0、adb 转发 0、脚本目录不存在、rootfs 临时文件 0。下次再用会自动重新部署。
 
 ## 前置条件
 
