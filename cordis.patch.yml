@@ -1,0 +1,10 @@
+- insert:
+    - id: dshgo-phone
+      name: 'dsh-plugin-dshgo-phone'
+      config:
+        serial: ''
+        adb: ''
+        deviceDir: /sdcard/.dshgo
+        timeoutMs: 90000
+        autoStart: true
+        port: 18765

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH Go phone control",
+    "description": "Drives the phone's DSH Go accessibility bridge over ADB: screen reads return text, element numbers and coordinates instead of screenshots, plus tap, type, scroll, key and session cleanup.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "dsh-plugin-dshgo-phone",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "通过 ADB 驱动手机端 DSH Go 的无障碍手机桥：DSH 看屏幕拿的是文字和坐标，不再截图。",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "daemon",
+    "client",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.5"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "android",
+    "adb",
+    "phone",
+    "accessibility",
+    "dsh-go"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

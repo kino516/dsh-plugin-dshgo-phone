@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH Go 手机操控",
+    "description": "通过 ADB 驱动手机端 DSH Go 的无障碍手机桥：读屏返回文字、编号和坐标而不是截图，并提供点击、输入、滚动、按键、收发收尾。",
+    "detail": "docs/DETAIL.md"
+  }
+}
